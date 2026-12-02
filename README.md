@@ -12,6 +12,19 @@ not currently available in your location
 
 ---
 
+## 只想用，不想折腾
+
+直接下 Release 里的 exe，解压双击就行，**不需要 Python、不需要装任何依赖**：
+
+**[⬇ AntigravityRepatch-v1.0.0-win64.zip](https://github.com/zhouwei929/antigravity-patcher/releases/latest)**
+
+流程：退出 Antigravity（含托盘图标）→ 双击 `AntigravityRepatch.exe` → 看到「补丁成功」即可。
+已是补丁状态时会直接提示，不会重复改。
+
+下面是从源码跑的用法，想自己改、自己打包的继续看。
+
+---
+
 ## 它改了什么
 
 只改 **5 个字节**，把 x64 汇编里的
@@ -42,8 +55,12 @@ antigravity-patcher/
 ├── repatch.py                        补丁主程序（中文注释，全部逻辑在这里）
 ├── fetch-source.py                   一键拉取上游补丁源码到 .\source
 ├── 使用说明.txt                       面向普通用户的操作说明
+├── build.bat                         自己打包 exe 用（需要 pip install pyinstaller）
 └── source/                           补丁源码（由 fetch-source.py 生成，未入库）
 ```
+
+`repatch.py` 同时支持两种运行方式：源码跑时读同目录 `source/`，打成 exe 后读内置的
+`patcher` 包（`FROZEN` 标志区分），两种都不用手工改路径。
 
 ---
 

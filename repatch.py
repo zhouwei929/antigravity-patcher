@@ -42,9 +42,14 @@ import sys
 import time
 import subprocess
 
-# ---- 固定路径（源码已从临时工作区复制到这里，长期有效）----
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-SOURCE_DIR = os.path.join(BASE_DIR, "source")
+# ---- 路径：源码运行时用同目录 source/，打包成 exe 后 patcher 已内嵌 ----
+FROZEN = bool(getattr(sys, "frozen", False))
+if FROZEN:
+    BASE_DIR = os.path.dirname(os.path.abspath(sys.executable))
+    SOURCE_DIR = os.path.join(getattr(sys, "_MEIPASS", BASE_DIR), "source")
+else:
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    SOURCE_DIR = os.path.join(BASE_DIR, "source")
 BAK_EXT = ".agybak"
 
 
@@ -90,12 +95,14 @@ def main():
     banner()
 
     # ---------- 0. 检查源码目录 ----------
-    if not os.path.isdir(SOURCE_DIR):
+    if not FROZEN and not os.path.isdir(SOURCE_DIR):
         say("[×] 找不到补丁源码目录：")
         say("    " + SOURCE_DIR)
-        say("    源码被移动或删除了，需要重新下载。")
+        say("    先跑一次：python fetch-source.py")
+        say("    或从上游仓库下载 source 目录放到本脚本旁边。")
         return 2
-    sys.path.insert(0, SOURCE_DIR)
+    if not FROZEN:
+        sys.path.insert(0, SOURCE_DIR)
 
     # ---------- 1. 加载补丁模块 ----------
     try:

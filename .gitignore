@@ -1,6 +1,12 @@
 # 上游源码由 fetch-source.py 拉取，不入库
 source/
 
+# 构建产物
+dist/
+build/
+release-staging/
+*.spec
+
 # 备份文件
 *.agybak
 *.bak
