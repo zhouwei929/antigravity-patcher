@@ -55,8 +55,13 @@ antigravity-patcher/
 python fetch-source.py
 ```
 
-会把上游 [AvenCores/open-antigravity-patcher](https://github.com/AvenCores/open-antigravity-patcher)
-的 `source/` 拉到本地。不联网的机器可以从上游仓库手动下载后放进来。
+会把上游 Open AG Patcher 的 `source/` 拉到本地。脚本内置多个镜像地址，
+按顺序尝试，原仓库不可用时会自动切到镜像：
+
+- `trustybird/AvenCores-open-antigravity-patcher`（当前可用，实测 26 个文件）
+- `AvenCores/open-antigravity-patcher`（原作者仓库，时有时无）
+
+不联网的机器可以从上游仓库网页手动下载 zip，把里面的 `source` 目录拷到本目录即可。
 
 ### 2. 装依赖
 
@@ -119,7 +124,9 @@ ren language_server.exe.agybak language_server.exe
 
 ## 声明
 
-- 补丁算法来自 [AvenCores/open-antigravity-patcher](https://github.com/AvenCores/open-antigravity-patcher)（GPL-3.0），
+- 补丁算法来自 Open AG Patcher（GPL-3.0），镜像地址
+  [trustybird/AvenCores-open-antigravity-patcher](https://github.com/trustybird/AvenCores-open-antigravity-patcher)，
+  原作者仓库 `AvenCores/open-antigravity-patcher`。
   `repatch.py` 的启动器与自动化包装由本仓库维护，源码目录不入库、由脚本从上游拉取。
 - 本项目遵循 **GPL-3.0**。
 - 该补丁绕过的是 Google 对账号地区的判定，属于违反其服务条款的做法，账号存在被风控的可能，请自行权衡。
