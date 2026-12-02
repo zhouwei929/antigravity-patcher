@@ -1,0 +1,17 @@
+# 上游源码由 fetch-source.py 拉取，不入库
+source/
+
+# 备份文件
+*.agybak
+*.bak
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 系统
+Thumbs.db
+desktop.ini
+.DS_Store

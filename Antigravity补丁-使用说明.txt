@@ -1,0 +1,62 @@
+Antigravity 补丁 —— 使用说明
+================================
+
+一、这个脚本是干什么的
+Antigravity 每次自动升级，都会把下面这个文件整个替换掉：
+    C:\Users\Administrator\AppData\Local\Programs\antigravity\resources\bin\language_server.exe
+区域限制补丁就写在这个文件里面，文件一换，补丁就没了。
+这时打开 Antigravity 会提示：
+    Sorry, this account is not eligible to use Antigravity ...
+    not currently available in your location
+或者登录后被挡回来。
+
+遇到这种情况不用重装、不用改设置、不用重新下载补丁程序，
+双击桌面上的「Antigravity补丁-升级后双击重打.bat」，等十几秒就好了。
+
+二、怎么用
+1. 双击 Antigravity补丁-升级后双击重打.bat
+2. 脚本会自动关闭正在运行的 Antigravity（有未保存的内容请先自行保存）
+3. 看到「补丁成功，现在可以启动 Antigravity 了」就可以正常打开使用了
+4. 如果显示「当前已经是补丁状态，不需要重打」，说明补丁还在，
+   进不去就是账号地区或配额的问题，跟补丁无关
+
+三、它改了什么地方
+只改 5 个字节，把汇编里的
+    cmp byte ptr [rax+8], 0 ; je xxxx     （读授权标志，为 0 就跳过）
+改成
+    mov byte ptr [rax+8], 1 ; nop ; nop   （直接当成已授权）
+文件总大小不变，不重打包，不动其它任何位置。
+脚本跑完会自己逐字节比对备份，显示「改动字节数：5」就是正常的。
+
+四、出了问题怎么还原
+改之前的原文件备份在同一个目录，文件名是：
+    language_server.exe.agybak
+还原方法：把 language_server.exe 删掉，把 language_server.exe.agybak
+改名成 language_server.exe 就可以了。
+
+五、相关文件都在哪
+    C:\Users\Administrator\antigravity-patcher\repatch.py    脚本本体（有中文注释）
+    C:\Users\Administrator\antigravity-patcher\source\       补丁源码
+    C:\Users\Administrator\Desktop\Antigravity补丁-升级后双击重打.bat   双击这个
+
+六、几种常见情况的判断
+    提示「找不到补丁特征」
+        说明 Antigravity 又改了内部结构，当前补丁算法不适用了，
+        这种别硬改，等补丁项目更新。程序不会被改坏。
+    提示「缺少依赖 packaging」
+        按窗口里的提示执行那条 pip 命令补上即可。
+    补丁成功但仍然进不去
+        那是账号地区、配额或服务端限制，补丁管不到。
+        报 HTTP 500 也是这一类，得换账号。
+    提示「还有进程没关掉」
+        右下角托盘里的 Antigravity 图标也要右键退出，再重跑。
+
+七、注意事项
+这个补丁绕过的是 Google 对账号地区的判定，属于违反其服务条款的做法，
+账号存在被风控的可能，请自行权衡，不要用在重要账号上。
+Antigravity 只要升级一次，补丁就会失效一次，这是必然规律，
+重跑本脚本即可，不需要别的操作。
+
+生成日期：2026-12-01
+适用版本：Antigravity 2.0（本机已验证 2.34.0 / 2.36.0）
+补丁来源：AvenCores 的 Open AG Patcher（GPL-3.0）+ WorkBuddy 整理
